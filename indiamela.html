@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Mela 2026 · Sakura Edition · Sri Sai Darshan Vel V</title>
+<meta name="description" content="India Mela 2026 — 3-day cross-cultural online project between Mirai Nihongo Kai (J.N.N Institute of Engineering) and Japanese students showcasing Tamil culture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#140B12;
+    --surface:#1C101A;
+    --card:#241421;
+    --card-soft:rgba(36,20,33,0.88);
+    --paper:#FFF5F8;
+    --paper-dim:#E6CBD7;
+    --sakura:#F472B6;
+    --sakura-light:#FBCFE8;
+    --sakura-deep:#DB2777;
+    --blossom:#FB7185;
+    --gold:#FFD166;
+    --steel:#C49FB1;
+    --hair:rgba(244,114,182,0.18);
+    --hair-strong:rgba(244,114,182,0.34);
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:radial-gradient(circle,rgba(251,207,232,0.06) 1px,transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;z-index:0;
+  }
+  .ambient-blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(85px);opacity:0.55;will-change:transform;}
+  .blob1{width:46vw;height:46vw;max-width:560px;max-height:560px;background:radial-gradient(circle,rgba(244,114,182,0.42),transparent 70%);top:-12%;left:-10%;animation:drift1 34s ease-in-out infinite alternate;}
+  .blob2{width:40vw;height:40vw;max-width:480px;max-height:480px;background:radial-gradient(circle,rgba(251,113,133,0.34),transparent 70%);bottom:-14%;right:-8%;animation:drift2 42s ease-in-out infinite alternate;}
+  .blob3{width:34vw;height:34vw;max-width:420px;max-height:420px;background:radial-gradient(circle,rgba(251,207,232,0.22),transparent 70%);top:42%;left:54%;animation:drift3 48s ease-in-out infinite alternate;}
+  @keyframes drift1{0%{transform:translate(0,0) scale(1);}100%{transform:translate(7vw,5vw) scale(1.14);}}
+  @keyframes drift2{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-6vw,-4vw) scale(1.1);}}
+  @keyframes drift3{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-5vw,4vw) scale(0.9);}}
+
+  canvas#sakura-canvas{position:fixed;inset:0;z-index:1;pointer-events:none;}
+  #trace-svg{position:fixed;left:0;top:0;height:100vh;width:96px;z-index:1;pointer-events:none;}
+  @media(max-width:860px){#trace-svg{width:46px;}}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 40px 18px 96px;
+    backdrop-filter:blur(12px);
+    background:linear-gradient(to bottom,rgba(20,11,18,0.92),rgba(20,11,18,0.35));
+    border-bottom:1px solid var(--hair);
+  }
+  @media(max-width:860px){header{padding:16px 20px 16px 52px;}}
+  .logo{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-0.01em;color:var(--paper);text-decoration:none;display:flex;align-items:center;gap:12px;}
+  .logo-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1.5px solid var(--sakura);flex-shrink:0;}
+  .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo b{color:var(--sakura);}
+  .back-btn{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.25s;}
+  .back-btn:hover{color:var(--sakura-light);}
+
+  .wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 32px;z-index:2;}
+  @media(max-width:860px){.wrap{padding:0 20px;}}
+
+  /* Curvy dual panel bar switcher */
+  .switcher-row{
+    padding-top:106px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .curvy-panel-bar{
+    display:inline-flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:7px;
+    border-radius:999px;
+    background:rgba(36,20,33,0.9);
+    border:1.5px solid var(--hair-strong);
+    box-shadow:0 12px 32px -12px rgba(244,114,182,0.28);
+  }
+  .panel-tab{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 22px;border-radius:999px;
+    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.04em;
+    text-decoration:none;transition:all 0.25s ease;
+  }
+  .panel-tab.to-red{
+    background:linear-gradient(135deg,#FFFFFF,#FCECEF);
+    color:#B91C1C;
+    border:1px solid rgba(220,38,38,0.75);
+  }
+  .panel-tab.to-red:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 18px -4px rgba(220,38,38,0.45);
+  }
+  .panel-tab.active-sakura{
+    background:linear-gradient(135deg,#F472B6,#FB7185);
+    color:#1A0B14;
+    box-shadow:0 6px 20px -4px rgba(244,114,182,0.55);
+  }
+  .hub-back{
+    font-family:var(--mono);font-size:12px;color:var(--sakura-light);text-decoration:none;
+    padding:9px 18px;border-radius:999px;border:1px solid var(--hair-strong);
+    background:rgba(36,20,33,0.85);transition:all 0.2s;
+  }
+  .hub-back:hover{background:var(--sakura);color:var(--ink);}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sakura);display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sakura);display:inline-block;}
+
+  .jc-hero{padding:48px 0 64px;position:relative;}
+  .jc-hero-inner{display:grid;grid-template-columns:1.2fr 0.8fr;gap:54px;align-items:center;}
+  @media(max-width:860px){.jc-hero-inner{grid-template-columns:1fr;gap:36px;}}
+  .hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:0.06em;color:var(--sakura-light);border:1px solid var(--hair-strong);background:rgba(244,114,182,0.12);padding:7px 16px;border-radius:999px;margin-bottom:22px;}
+  .jc-title{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,62px);line-height:1.02;letter-spacing:-0.02em;color:var(--paper);margin-bottom:18px;}
+  .jc-title .accent{color:var(--sakura);}
+  .jc-desc{font-size:16.5px;line-height:1.75;color:var(--paper-dim);max-width:54ch;margin-bottom:26px;}
+  .jc-desc b{color:var(--paper);font-weight:600;}
+  .jc-tags{display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{font-family:var(--mono);font-size:11px;padding:6px 14px;border-radius:999px;border:1px solid var(--hair-strong);color:var(--sakura-light);background:rgba(244,114,182,0.08);}
+  .tag.gold{border-color:rgba(255,209,102,0.45);color:var(--gold);background:rgba(255,209,102,0.08);}
+
+  .hero-stats{display:flex;flex-direction:column;gap:16px;}
+  .stat-card{
+    border:1px solid var(--hair-strong);
+    background:linear-gradient(145deg,rgba(36,20,33,0.94),rgba(26,14,24,0.96));
+    border-radius:24px;
+    padding:20px 24px;
+    transition:border-color 0.25s,box-shadow 0.25s;
+  }
+  .stat-card:hover{border-color:var(--sakura);box-shadow:0 12px 28px -10px rgba(244,114,182,0.28);}
+  .stat-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--steel);margin-bottom:5px;}
+  .stat-value{font-family:var(--display);font-size:21px;font-weight:700;color:var(--paper);}
+  .stat-sub{font-family:var(--mono);font-size:11px;color:var(--sakura);margin-top:4px;}
+
+  section{position:relative;padding:56px 0;z-index:2;}
+  h2.section-title{font-family:var(--display);font-size:clamp(28px,3.5vw,42px);font-weight:700;color:var(--paper);margin-bottom:12px;letter-spacing:-0.01em;}
+  .section-sub{font-family:var(--body);color:var(--paper-dim);max-width:62ch;font-size:15.5px;margin-bottom:38px;line-height:1.68;}
+
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:28px 0 8px;}
+  .fact-card{
+    border:1px solid var(--hair-strong);background:var(--card-soft);border-radius:24px;padding:24px;
+    transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
+  }
+  .fact-card:hover{border-color:var(--sakura);transform:translateY(-4px);box-shadow:0 14px 30px -12px rgba(244,114,182,0.25);}
+  .fact-icon{font-size:26px;margin-bottom:12px;display:block;}
+  .fact-title{font-family:var(--display);font-size:16px;font-weight:600;color:var(--paper);margin-bottom:6px;}
+  .fact-desc{font-family:var(--mono);font-size:12px;color:var(--steel);line-height:1.55;}
+
+  /* Shared left-right alignment containers */
+  .split-card{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+    align-items:center;
+    border:1px solid var(--hair-strong);
+    background:linear-gradient(155deg,rgba(36,20,33,0.92),rgba(24,13,22,0.96));
+    border-radius:28px;
+    padding:32px;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,0.7);
+  }
+  .split-card.compact-left{
+    grid-template-columns:0.78fr 1.22fr;
+  }
+  .split-card.media-narrow-right{
+    grid-template-columns:1.15fr 0.85fr;
+  }
+  .split-card.media-narrow-left{
+    grid-template-columns:0.85fr 1.15fr;
+  }
+  @media(max-width:860px){
+    .split-card,
+    .split-card.compact-left,
+    .split-card.media-narrow-right,
+    .split-card.media-narrow-left{
+      grid-template-columns:1fr;
+      padding:22px;
+      gap:24px;
+    }
+    .split-card .swap-mobile{order:2;}
+  }
+
+  .media-box{
+    border-radius:22px;
+    overflow:hidden;
+    border:1.5px solid var(--hair-strong);
+    background:var(--surface);
+    position:relative;
+  }
+  .media-box.compact-frame{
+    max-width:360px;
+    width:100%;
+    margin:0 auto;
+  }
+  .media-box img{
+    width:100%;
+    height:auto;
+    display:block;
+    object-fit:cover;
+    transition:transform 0.55s ease;
+  }
+  .media-box:hover img{transform:scale(1.03);}
+  .photo-caption{
+    font-family:var(--mono);font-size:11.5px;color:var(--steel);margin-top:10px;line-height:1.5;
+    display:flex;align-items:flex-start;gap:8px;
+  }
+  .photo-caption::before{content:'🌸';font-size:11px;flex-shrink:0;}
+
+  .text-col h3{
+    font-family:var(--display);font-size:clamp(22px,2.5vw,28px);font-weight:700;color:var(--paper);margin-bottom:12px;
+  }
+  .text-col p{
+    font-size:15.5px;line-height:1.75;color:var(--paper-dim);margin-bottom:14px;
+  }
+  .text-col p:last-child{margin-bottom:0;}
+  .text-col b{color:var(--paper);}
+
+  .quote-block{
+    border-left:3px solid var(--sakura);
+    padding:16px 22px;
+    background:rgba(244,114,182,0.09);
+    border-radius:0 18px 18px 0;
+    margin:18px 0 0;
+  }
+  .quote-text{font-family:var(--display);font-size:16px;font-weight:600;color:var(--paper);line-height:1.55;}
+  .quote-sub{font-family:var(--mono);font-size:11px;color:var(--sakura-light);margin-top:6px;}
+
+  /* Days timeline with aligned left-right cards */
+  .days-stack{display:flex;flex-direction:column;gap:34px;}
+  .day-header{margin-bottom:18px;}
+  .day-label{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.12em;color:var(--sakura);margin-bottom:6px;display:block;}
+  .day-title{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--paper);}
+  .day-title .jp{color:var(--sakura-light);font-size:0.74em;font-weight:500;}
+  .day-subgrid{display:flex;flex-direction:column;gap:24px;}
+
+  /* Panels showcase stack (3 rows alternating left/right) */
+  .panels-stack{display:flex;flex-direction:column;gap:28px;}
+  .panel-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--sakura-light);
+    background:rgba(244,114,182,0.14);
+    border:1px solid var(--hair-strong);
+    padding:5px 14px;border-radius:999px;margin-bottom:14px;
+  }
+
+  /* Post event card */
+  .post-event-card{
+    background:linear-gradient(145deg,rgba(244,114,182,0.14),rgba(36,20,33,0.95) 55%,rgba(251,113,133,0.10));
+    border:1.5px solid rgba(244,114,182,0.45);
+    border-radius:30px;
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .post-event-card::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 25%,rgba(244,114,182,0.08) 50%,transparent 75%);
+    background-size:220% 100%;animation:shimmerPink 6s linear infinite;
+  }
+  @keyframes shimmerPink{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+  .btn{font-family:var(--mono);font-size:13px;letter-spacing:0.04em;padding:13px 26px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all 0.25s;border:1px solid var(--hair-strong);border-radius:999px;}
+  .btn-sakura{background:linear-gradient(135deg,#F472B6,#FB7185);color:#140B12;border-color:transparent;font-weight:700;}
+  .btn-sakura:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 10px 24px -6px rgba(244,114,182,0.5);}
+  .btn-ghost{color:var(--paper);background:rgba(20,11,18,0.45);}
+  .btn-ghost:hover{border-color:var(--sakura);color:var(--sakura-light);transform:translateY(-2px);}
+
+  .divider{border:none;border-top:1px solid var(--hair);margin:32px 0;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity 0.65s ease,transform 0.65s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  footer{
+    padding:28px 40px 28px 96px;
+    border-top:1px solid var(--hair);
+    font-family:var(--mono);font-size:11.5px;color:var(--steel);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    position:relative;z-index:2;
+  }
+  @media(max-width:860px){footer{padding:24px 20px;}.post-event-card{padding:22px;}}
+</style>
+</head>
+<body>
+<div class="ambient-blobs">
+  <span class="blob blob1"></span>
+  <span class="blob blob2"></span>
+  <span class="blob blob3"></span>
+</div>
+<canvas id="sakura-canvas"></canvas>
+
+<svg id="trace-svg" viewBox="0 0 96 1000" preserveAspectRatio="none">
+  <line x1="36" y1="0" x2="36" y2="1000" stroke="rgba(244,114,182,0.18)" stroke-width="1"/>
+  <line id="trace-fill" x1="36" y1="0" x2="36" y2="0" stroke="#F472B6" stroke-width="2"/>
+</svg>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-avatar"><img src="pfp.jpeg" alt="Sri Sai Darshan Vel V"></span>
+    Sri Sai Darshan Vel <b>V</b>
+  </a>
+  <a href="index.html#volunteer" class="back-btn">&#8592; Back to Portfolio</a>
+</header>
+
+<div class="wrap">
+  <!-- Curvy dual panel bar -->
+  <div class="switcher-row">
+    <nav class="curvy-panel-bar" aria-label="Switch Club & Event Panels">
+      <a href="mirai-nihongo-kai.html" class="panel-tab to-red">🇯🇵 01 · Mirai Nihongo Kai</a>
+      <a href="indiamela.html" class="panel-tab active-sakura">🌸 02 · India Mela 2026</a>
+    </nav>
+    <a href="japaneseclub.html" class="hub-back">All Panels</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="jc-hero">
+    <div class="eyebrow">02 / International Cultural Exchange</div>
+    <div class="jc-hero-inner">
+      <div class="reveal">
+        <div class="hero-badge">🌸 Sakura Edition · Student Coordinator</div>
+        <h1 class="jc-title">India Mela <span class="accent">2026</span></h1>
+        <p class="jc-desc">As <b>Indian Team Leader</b> for Mirai Nihongo Kai (J.N.N Institute of Engineering), I guided our team alongside a Japanese student team across a <b>3-day live online event</b> — showcasing <b>Tamil culture</b> to Japanese visitors as the only Indian students in the event.</p>
+        <div class="jc-tags">
+          <span class="tag">India Mela 2026</span>
+          <span class="tag">Tamil Culture</span>
+          <span class="tag gold">3-Day Live Relay</span>
+          <span class="tag">Japan × India</span>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat-card">
+          <div class="stat-label">Event</div>
+          <div class="stat-value">India Mela 2026</div>
+          <div class="stat-sub">インディアメーラー 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Schedule</div>
+          <div class="stat-value">3 Days Online</div>
+          <div class="stat-sub">Oct 10–12, 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Role</div>
+          <div class="stat-value">Indian Team Leader</div>
+          <div class="stat-sub">Selected by Japanese Team</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-grid reveal">
+      <div class="fact-card">
+        <span class="fact-icon">🌏</span>
+        <div class="fact-title">Only Indian Student Team</div>
+        <div class="fact-desc">Selected directly by the Japanese organizing team to co-present Indian &amp; Tamil heritage.</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-icon">🏛️</span>
+        <div class="fact-title">3 Thematic Days</div>
+        <div class="fact-desc">Temple architecture, daily Tamil life, and maritime &amp; linguistic history with Japan.</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-icon">🖼️</span>
+        <div class="fact-title">Panels Displayed in Japan</div>
+        <div class="fact-desc">Every member's unique message card and Tamil culture posters exhibited at the venue.</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-icon">🤝</span>
+        <div class="fact-title">Lasting Connection</div>
+        <div class="fact-desc">Built real friendships with Japanese peers that continue well beyond the closing session.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Pre-Event Planning: Minimized photo LEFT, Text RIGHT -->
+  <section id="planning">
+    <div class="eyebrow">Before the Event</div>
+    <h2 class="section-title">Pre-Event Planning</h2>
+    <div class="split-card compact-left reveal">
+      <div>
+        <div class="media-box compact-frame">
+          <img src="jclub_img1_planning.png" alt="Pre-event online planning call discussing India Mela 2026 workflow" loading="lazy">
+        </div>
+        <div class="photo-caption">Online coordination call mapping out the step-by-step flow for all 3 days.</div>
+      </div>
+      <div class="text-col">
+        <h3>Step-by-Step Workflow Alignment</h3>
+        <p>Before going live with Japanese visitors, our Indian and Japanese teams met online to plan every detail — how each session would open, how topics would transition day by day, and how our live relay (中継) would coordinate across time zones.</p>
+        <p>Everyone had a clear role, rehearsed visuals, and shared timing cues so the experience felt warm, natural, and interactive.</p>
+        <div class="quote-block">
+          <div class="quote-text">"Every step was planned — session by session, day by day. We knew exactly how the event would move before Day 1 began."</div>
+          <div class="quote-sub">— Pre-event planning session, India Mela 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Showcasing Our Team: Text LEFT, Photo RIGHT -->
+  <section id="team">
+    <div class="eyebrow">Our Team</div>
+    <h2 class="section-title">Showcasing Our Team</h2>
+    <div class="split-card media-narrow-right reveal">
+      <div class="text-col">
+        <h3>J.N.N Japanese Club × Leadership</h3>
+        <p>Students and faculty coordinators from <b>J.N.N Institute of Engineering's Japanese Club</b> came together alongside our <b>Vice Chairman</b> to stand behind this international collaboration.</p>
+        <p>Working together as one unit — students, staff mentors, and institutional leadership — gave our team the momentum to represent Tamil Nadu proudly on an international stage.</p>
+      </div>
+      <div>
+        <div class="media-box">
+          <img src="jclub_img4_team.jpg" alt="JNN Japanese Club students and staff with Vice Chairman" loading="lazy">
+        </div>
+        <div class="photo-caption">Team members (students &amp; staff) with J.N.N Institute of Engineering's Vice Chairman holding the Mirai Nihongo Kai crest.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 3 Days Showcase: Alternating Left/Right -->
+  <section id="days">
+    <div class="eyebrow">The 3-Day Showcase</div>
+    <h2 class="section-title">3 Days, 3 Stories</h2>
+    <p class="section-sub">Each day carried a distinct theme — taking Japanese audiences from stone temples to everyday Tamil homes, and finally across ancient oceans linking Tamil Nadu and Japan.</p>
+
+    <div class="days-stack">
+
+      <!-- DAY 1 -->
+      <div class="day-subgrid reveal">
+        <div class="split-card media-narrow-right">
+          <div class="text-col">
+            <span class="day-label">Day 01 · Oct 10, 2026</span>
+            <h3 class="day-title">Tamil Culture &amp; Architecture <span class="jp">— தமிழ் கலை</span></h3>
+            <p>Our opening session introduced Japan to the <b>grandeur of Tamil architecture</b> — soaring Dravidian Gopurams, carved pillars, and centuries-old temple complexes built under dynasties like the Cholas and Pallavas.</p>
+            <p>Beyond worship, Tamil temples functioned as hubs of <b>astronomy, mathematics, Bharatanatyam, Carnatic music, and civic life</b> — living encyclopedias carved in stone.</p>
+          </div>
+          <div>
+            <div class="media-box">
+              <img src="jclub_img2_day1.jpg" alt="India Mela 2026 Day 1 collage showing live online session and Tamil architecture" loading="lazy">
+            </div>
+            <div class="photo-caption">Day 1 collage (インディアメーラー 2026 DAY 1) — live video relay alongside Tamil temple architecture visuals.</div>
+          </div>
+        </div>
+
+        <div class="split-card media-narrow-left">
+          <div class="swap-mobile">
+            <div class="media-box">
+              <img src="jclub_img3_day1b.jpg" alt="India Experience booth at the Japan venue with visitors" loading="lazy">
+            </div>
+            <div class="photo-caption">The India Experience booth (インド 体験) in Japan where attendees engaged hands-on.</div>
+          </div>
+          <div class="text-col">
+            <h3>Live Venue Bridge</h3>
+            <p>While our team presented live from India, attendees at the venue in Japan explored the <b>India Experience booth</b> in person — bridging physical exhibits with our real-time online storytelling.</p>
+            <p>Visitors could walk up, watch our screens, ask spontaneous questions, and see Tamil architectural heritage come alive up close.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2: Photo LEFT, Text RIGHT -->
+      <div class="split-card media-narrow-left reveal">
+        <div class="swap-mobile">
+          <div class="media-box">
+            <img src="jclub_img5_day2.jpg" alt="India Mela 2026 Day 2 collage showing Kolam and Tamil banana leaf meal" loading="lazy">
+          </div>
+          <div class="photo-caption">Day 2 collage (インディアメーラー 2026 DAY 2) — Kolam floor art, traditional meal, and live Q&amp;A.</div>
+        </div>
+        <div class="text-col">
+          <span class="day-label">Day 02 · Oct 11, 2026</span>
+          <h3 class="day-title">Daily Life of a Tamilan <span class="jp">— தமிழரின் வாழ்க்கை</span></h3>
+          <p>Day 2 welcomed Japanese friends into the <b>everyday rhythm of a Tamil home</b> — from sunrise doorsteps to afternoon meals.</p>
+          <p>We explained <b>Kolam</b>, the geometric rice-flour art drawn each morning at dawn as a symbol of welcome, symmetry, and impermanence. Then we walked through the traditional <b>Tamil Saapadu</b> served on a banana leaf — balancing sambar, rasam, kootu, and payasam in a meal shaped by hospitality and tradition.</p>
+          <p>Japanese participants were especially curious about how mathematical patterns appear in daily doorway art and how every element on the banana leaf complements the next.</p>
+        </div>
+      </div>
+
+      <!-- DAY 3: Text LEFT, Newly uploaded 1st photo RIGHT -->
+      <div class="split-card media-narrow-right reveal">
+        <div class="text-col">
+          <span class="day-label">Day 03 · Oct 12, 2026 — Final Day</span>
+          <h3 class="day-title">Tamil Beyond Tamil Nadu <span class="jp">— கடலுக்கு அப்பால் தமிழ்</span></h3>
+          <p>Our finale traced how Tamil civilization <b>sailed, traded, and connected across continents</b>. The <b>Cholas</b> commanded vast maritime routes reaching Southeast Asia, while the <b>Pandiyas</b> built flourishing ancient sea trade links stretching toward Rome and Greece.</p>
+          <p>What amazed our Japanese audience most was the linguistic bond: <b>Tamil and Japanese share remarkably parallel grammar</b> — both follow Subject-Object-Verb (SOV) order, agglutinative structures, and postpositions rather than prepositions, sparking fascination over how deeply ancient Tamil and Japanese linguistic structures mirror one another.</p>
+          <div class="quote-block">
+            <div class="quote-text">"Embracing the Tamil legacy beyond borders — separated by oceans, yet echoed in grammar and maritime history."</div>
+            <div class="quote-sub">— Day 3 Conclusion, India Mela 2026 (12-10-2026)</div>
+          </div>
+        </div>
+        <div>
+          <div class="media-box">
+            <img src="jclub_day3.jpg" alt="India Mela 2026 Day 3 collage showing Zoom celebration, venue panel visitors, and conclusion slide" loading="lazy">
+          </div>
+          <div class="photo-caption">Day 3 collage (インディアメーラー 2026 DAY 3) — celebratory thumbs-up, hands together, venue visitors, and "Embracing the Tamil Legacy Beyond Borders" finale.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Showcasing Our Project (Panels): 2nd, 3rd, and 4th photos aligned Left & Right -->
+  <section id="panels">
+    <div class="eyebrow">Showcasing Our Project</div>
+    <h2 class="section-title">Panels Displayed in Japan</h2>
+    <p class="section-sub">Alongside our live sessions, we collaborated to build physical display boards at the Japan venue — featuring every member's personal card and translated stories of Tamil Nadu.</p>
+
+    <div class="panels-stack">
+
+      <!-- Panel Row 1: Text LEFT, 2nd photo RIGHT -->
+      <div class="split-card media-narrow-right reveal">
+        <div class="text-col">
+          <span class="panel-badge">Panel 01 · Member Profile Cards</span>
+          <h3>Every Member's Unique Message</h3>
+          <p>Across the main whiteboard headed <b>"インド タミル州と中継 (Live Relay with Tamil Nadu, India — 12:40~)"</b>, each Indian and Japanese team member created an individual profile panel with a personal message for visitors.</p>
+          <p>Pinned right at the center was our J.N.N team photo — turning an online cross-border project into faces, names, and heartfelt words waiting for guests in Japan.</p>
+        </div>
+        <div>
+          <div class="media-box">
+            <img src="jclub_panel1.jpg" alt="Main India Mela whiteboard featuring individual Indian and Japanese student panels and team photo" loading="lazy">
+          </div>
+          <div class="photo-caption">Whiteboard showcase featuring member introduction cards and our J.N.N club team photo.</div>
+        </div>
+      </div>
+
+      <!-- Panel Row 2: 3rd photo LEFT, Text RIGHT -->
+      <div class="split-card media-narrow-left reveal">
+        <div class="swap-mobile">
+          <div class="media-box">
+            <img src="jclub_panel2.jpg" alt="Cultural display standee with Tamil Nadu food, temple, and language panels in Japanese" loading="lazy">
+          </div>
+          <div class="photo-caption">Japanese-translated Tamil culture &amp; cuisine standee ("インド学生と話そう!! 中継").</div>
+        </div>
+        <div class="text-col">
+          <span class="panel-badge">Panel 02 · Tamil Heritage Storyboard</span>
+          <h3>Culture &amp; Cuisine in Japanese</h3>
+          <p>Right beside the relay desk stood our multi-panel cultural board inviting visitors: <b>"インド学生と話そう!! (Let's talk with Indian students!)"</b></p>
+          <p>It broke down Tamil Nadu's richness in Japanese — from <b>Ven Pongal</b> and eating on a <b>Thali</b> by hand, to traditional home cooking, historic Dravidian temples, the roots of the <b>Tamil language</b>, and a warm closing greeting: <b>"ヴァナッカム (Vanakkam)"</b>.</p>
+        </div>
+      </div>
+
+      <!-- Panel Row 3: Text LEFT, 4th photo RIGHT -->
+      <div class="split-card media-narrow-right reveal">
+        <div class="text-col">
+          <span class="panel-badge">Panel 03 · Visitors Engaging</span>
+          <h3>Seeing Visitors Read Our Words</h3>
+          <p>One of the most rewarding moments of India Mela 2026 was watching Japanese visitors pause at the outdoor tent, lean in, and read each member's panel card up close.</p>
+          <p>Our dialogues and reflections — written thousands of kilometers away in Tamil Nadu — sparked real curiosity and conversation right on the festival floor.</p>
+        </div>
+        <div>
+          <div class="media-box">
+            <img src="jclub_panel3.jpg" alt="Japanese visitors reading and pointing at the team message panels on the whiteboard" loading="lazy">
+          </div>
+          <div class="photo-caption">Japanese attendees reading and pointing to individual student panels at the festival booth.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Post-Event Meet: Last photo LEFT, Text RIGHT -->
+  <section id="post-event">
+    <div class="eyebrow">After the Event</div>
+    <h2 class="section-title">Post-Event Meet</h2>
+    <div class="post-event-card reveal">
+      <div class="split-card media-narrow-left" style="background:transparent;border:none;padding:0;box-shadow:none;">
+        <div class="swap-mobile">
+          <div class="media-box">
+            <img src="jclub_postevent.jpg" alt="Post-event Zoom call with Indian and Japanese team members smiling and making peace signs" loading="lazy">
+          </div>
+          <div class="photo-caption">Post-event reunion call — thanking one another and promising to stay connected.</div>
+        </div>
+        <div class="text-col">
+          <span class="panel-badge">🤝 Closing Meet · Not a Goodbye</span>
+          <h3>"Thank You — And Stay in Touch"</h3>
+          <p>After three unforgettable days, both the Japanese and Indian teams gathered online one more time — not to wrap up coldly, but to genuinely thank every single member for their hard work, late-night prep, and trust.</p>
+          <p>Everyone agreed: <b>this wasn't a goodbye</b>. We promised to stay connected, keep checking in, and carry this India–Japan friendship forward long after India Mela 2026 ended.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- My Panel: Displayed at the Event -->
+  <section id="my-panel" style="padding-bottom:84px;">
+    <div class="eyebrow">Displayed in Japan</div>
+    <h2 class="section-title">My Panel</h2>
+    <div class="split-card media-narrow-right reveal">
+      <div class="text-col">
+        <span class="panel-badge">🪪 Member Profile · India Mela 2026</span>
+        <h3>My Personal Panel Displayed at the Event</h3>
+        <p>This was my personal member profile panel exhibited on the venue board at <b>India Mela 2026</b> — presented side-by-side in <b>Japanese and English</b> so visitors in Japan could read my story firsthand.</p>
+        <p>On the panel, I shared why I study Japanese — not just for the language, but to learn Japanese culture and <i>Omotenashi</i> (hospitality) — alongside an open invitation for Japanese visitors to explore India's diverse states, cuisine, and shared love for Japanese culture.</p>
+        <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="mirai-nihongo-kai.html" class="btn btn-sakura">🇯🇵 Mirai Nihongo Kai &#8594;</a>
+          <a href="index.html#volunteer" class="btn btn-ghost">&#8592; Back to Portfolio</a>
+        </div>
+      </div>
+      <div>
+        <div class="media-box" style="max-width:520px;">
+          <img src="jclub_mypanel.jpg" alt="Sri Sai Darshan Vel V personal India Mela 2026 member profile panel in Japanese and English" loading="lazy">
+        </div>
+        <div class="photo-caption">My official India Mela 2026 member panel displayed at the festival venue in Japan.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span>&#169; 2026 SRI SAI DARSHAN VEL V</span>
+  <span>INDIA MELA 2026 · CHENNAI × JAPAN</span>
+</footer>
+
+<script>
+  // Drifting Sakura petals canvas
+  (function(){
+    const canvas=document.getElementById('sakura-canvas');
+    if(!canvas)return;
+    const ctx=canvas.getContext('2d');
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let w,h,petals=[],rafId=null;
+
+    function resize(){
+      w=canvas.width=window.innerWidth;
+      h=canvas.height=window.innerHeight;
+    }
+    function createPetal(startRandomY){
+      return {
+        x:Math.random()*w,
+        y:startRandomY ? Math.random()*h : -20,
+        size:Math.random()*6+5,
+        speedY:Math.random()*0.75+0.45,
+        speedX:(Math.random()-0.35)*0.55,
+        angle:Math.random()*Math.PI*2,
+        spin:(Math.random()-0.5)*0.02,
+        swayOffset:Math.random()*Math.PI*2,
+        alpha:Math.random()*0.45+0.25,
+        pink:Math.random()>0.4 ? '244,114,182' : '251,207,232'
+      };
+    }
+    function initPetals(){
+      const count=Math.min(34,Math.max(16,Math.floor(w/45)));
+      petals=Array.from({length:count},()=>createPetal(true));
+    }
+    function drawPetal(p){
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle=`rgba(${p.pink},${p.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(0,-p.size);
+      ctx.bezierCurveTo(p.size*0.9,-p.size*0.4,p.size*0.9,p.size*0.7,0,p.size);
+      ctx.bezierCurveTo(-p.size*0.9,p.size*0.7,-p.size*0.9,-p.size*0.4,0,-p.size);
+      ctx.fill();
+      ctx.restore();
+    }
+    let tick=0;
+    function frame(){
+      ctx.clearRect(0,0,w,h);
+      tick+=0.015;
+      for(let i=0;i<petals.length;i++){
+        const p=petals[i];
+        p.y+=p.speedY;
+        p.x+=p.speedX+Math.sin(tick+p.swayOffset)*0.35;
+        p.angle+=p.spin;
+        if(p.y>h+24||p.x>w+30||p.x<-30){
+          petals[i]=createPetal(false);
+        }
+        drawPetal(petals[i]);
+      }
+      if(!reduced)rafId=requestAnimationFrame(frame);
+    }
+    function start(){
+      resize();initPetals();
+      if(rafId)cancelAnimationFrame(rafId);
+      if(!reduced){rafId=requestAnimationFrame(frame);}else{frame();}
+    }
+    let rt;
+    window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(start,200);});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rafId)cancelAnimationFrame(rafId);}else if(!reduced){rafId=requestAnimationFrame(frame);}});
+    start();
+  })();
+
+  const revealEls=document.querySelectorAll('.reveal');
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});},{threshold:0.08});
+  revealEls.forEach(el=>io.observe(el));
+
+  const traceFill=document.getElementById('trace-fill');
+  function updateTrace(){const docH=document.documentElement.scrollHeight-window.innerHeight;const pct=Math.min(1,docH>0?window.scrollY/docH:0);traceFill.setAttribute('y2',(pct*1000).toFixed(1));}
+  window.addEventListener('scroll',updateTrace,{passive:true});
+  window.addEventListener('resize',updateTrace);
+  updateTrace();
+</script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Coordinator · J.N.N Media · Sri Sai Darshan Vel V</title>
+<meta name="description" content="Tech Coordinator at J.N.N Media — content creator, on-camera speaker, event media volunteer, and video editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#090D14;
+    --surface:#0F1520;
+    --card:#141C2B;
+    --paper:#F1F5FB;
+    --paper-dim:#C4D0E3;
+    --cyan:#38BDF8;
+    --cyan-bright:#7DD3FC;
+    --rec:#FB7185;
+    --gold:#FFD166;
+    --steel:#8B9DB8;
+    --hair:rgba(56,189,248,0.16);
+    --hair-strong:rgba(56,189,248,0.34);
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:radial-gradient(circle,rgba(56,189,248,0.06) 1px,transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;z-index:0;
+  }
+  .ambient-blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.45;will-change:transform;}
+  .blob1{width:46vw;height:46vw;max-width:540px;max-height:540px;background:radial-gradient(circle,rgba(56,189,248,0.42),transparent 70%);top:-12%;left:-10%;animation:drift1 34s ease-in-out infinite alternate;}
+  .blob2{width:40vw;height:40vw;max-width:480px;max-height:480px;background:radial-gradient(circle,rgba(251,113,133,0.32),transparent 70%);bottom:-14%;right:-8%;animation:drift2 40s ease-in-out infinite alternate;}
+  .blob3{width:32vw;height:32vw;max-width:400px;max-height:400px;background:radial-gradient(circle,rgba(125,211,252,0.22),transparent 70%);top:38%;left:56%;animation:drift3 46s ease-in-out infinite alternate;}
+  @keyframes drift1{0%{transform:translate(0,0) scale(1);}100%{transform:translate(7vw,5vw) scale(1.12);}}
+  @keyframes drift2{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-6vw,-4vw) scale(1.1);}}
+  @keyframes drift3{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-5vw,4vw) scale(0.92);}}
+
+  canvas#bgcanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.7;}
+  #trace-svg{position:fixed;left:0;top:0;height:100vh;width:96px;z-index:1;pointer-events:none;}
+  @media(max-width:860px){#trace-svg{width:46px;}}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 40px 18px 96px;
+    backdrop-filter:blur(12px);
+    background:linear-gradient(to bottom,rgba(9,13,20,0.92),rgba(9,13,20,0.35));
+    border-bottom:1px solid var(--hair);
+  }
+  @media(max-width:860px){header{padding:16px 20px 16px 52px;}}
+  .logo{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-0.01em;color:var(--paper);text-decoration:none;display:flex;align-items:center;gap:12px;}
+  .logo-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1.5px solid var(--cyan);flex-shrink:0;}
+  .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo b{color:var(--cyan);}
+  .back-btn{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.25s;}
+  .back-btn:hover{color:var(--cyan-bright);}
+
+  .wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 32px;z-index:2;}
+  @media(max-width:860px){.wrap{padding:0 20px;}}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block;}
+
+  .med-hero{padding:136px 0 64px;}
+  .med-hero-inner{display:grid;grid-template-columns:1.18fr 0.82fr;gap:50px;align-items:center;}
+  @media(max-width:860px){.med-hero-inner{grid-template-columns:1fr;gap:34px;}}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:0.06em;
+    color:var(--cyan-bright);border:1px solid var(--hair-strong);background:rgba(56,189,248,0.10);
+    padding:7px 16px;border-radius:999px;margin-bottom:22px;
+  }
+  .rec-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);display:inline-block;animation:recBlink 1.6s ease-in-out infinite;}
+  @keyframes recBlink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .med-title{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,60px);line-height:1.03;letter-spacing:-0.02em;color:var(--paper);margin-bottom:18px;}
+  .med-title .accent{color:var(--cyan);}
+  .med-desc{font-size:16.5px;line-height:1.75;color:var(--paper-dim);max-width:54ch;margin-bottom:26px;}
+  .med-desc b{color:var(--paper);}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{font-family:var(--mono);font-size:11px;padding:6px 14px;border-radius:999px;border:1px solid var(--hair-strong);color:var(--cyan-bright);background:rgba(56,189,248,0.08);}
+  .tag.rec{border-color:rgba(251,113,133,0.45);color:#FDA4AF;background:rgba(251,113,133,0.09);}
+
+  .hero-stats{display:flex;flex-direction:column;gap:16px;}
+  .stat-card{
+    border:1px solid var(--hair-strong);
+    background:linear-gradient(145deg,rgba(20,28,43,0.95),rgba(13,18,28,0.98));
+    border-radius:24px;padding:20px 24px;
+    transition:border-color 0.25s,box-shadow 0.25s;
+  }
+  .stat-card:hover{border-color:var(--cyan);box-shadow:0 12px 28px -10px rgba(56,189,248,0.22);}
+  .stat-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--steel);margin-bottom:5px;}
+  .stat-value{font-family:var(--display);font-size:21px;font-weight:700;color:var(--paper);}
+  .stat-sub{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-top:4px;}
+
+  section{position:relative;padding:56px 0;z-index:2;}
+  h2.section-title{font-family:var(--display);font-size:clamp(28px,3.5vw,42px);font-weight:700;color:var(--paper);margin-bottom:12px;letter-spacing:-0.01em;}
+  .section-sub{font-size:15.5px;color:var(--paper-dim);max-width:60ch;line-height:1.7;margin-bottom:36px;}
+
+  .story-stack{display:flex;flex-direction:column;gap:32px;}
+  .split-card{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:38px;
+    align-items:center;
+    border:1.5px solid var(--hair-strong);
+    background:linear-gradient(155deg,rgba(20,28,43,0.94),rgba(13,18,28,0.97));
+    border-radius:30px;
+    padding:32px;
+    box-shadow:0 20px 44px -22px rgba(0,0,0,0.75);
+  }
+  .split-card.photo-left{
+    grid-template-columns:0.9fr 1.1fr;
+  }
+  @media(max-width:860px){
+    .split-card,
+    .split-card.photo-left{grid-template-columns:1fr;padding:22px;gap:24px;}
+    .split-card.photo-left .swap-mobile{order:2;}
+  }
+  .media-box{
+    border-radius:22px;
+    overflow:hidden;
+    border:1.5px solid rgba(56,189,248,0.34);
+    background:var(--surface);
+    max-width:420px;
+    margin:0 auto;
+    width:100%;
+  }
+  .media-box img{width:100%;height:auto;display:block;object-fit:cover;transition:transform 0.55s ease;}
+  .media-box:hover img{transform:scale(1.03);}
+  .photo-caption{
+    font-family:var(--mono);font-size:11.5px;color:var(--steel);margin-top:10px;line-height:1.5;
+    text-align:center;
+  }
+
+  .studio-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--cyan-bright);background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);
+    padding:5px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .text-col h3{font-family:var(--display);font-size:clamp(22px,2.5vw,28px);font-weight:700;color:var(--paper);margin-bottom:12px;}
+  .text-col p{font-size:15.5px;line-height:1.75;color:var(--paper-dim);margin-bottom:14px;}
+  .text-col p:last-child{margin-bottom:0;}
+  .text-col b{color:var(--paper);}
+
+  .quote-cyan{
+    border-left:3px solid var(--cyan);
+    padding:14px 20px;
+    background:rgba(56,189,248,0.08);
+    border-radius:0 16px 16px 0;
+    margin-top:16px;
+  }
+  .quote-cyan p{font-family:var(--display);font-size:15.5px;font-weight:600;color:var(--paper);line-height:1.55;}
+
+  .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px;}
+  .role-card{
+    border:1px solid var(--hair);background:var(--card);border-radius:24px;padding:24px;
+    transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;
+  }
+  .role-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 14px 28px -12px rgba(56,189,248,0.22);}
+  .role-icon{font-size:26px;margin-bottom:10px;display:block;}
+  .role-card h4{font-family:var(--display);font-size:17px;font-weight:700;color:var(--paper);margin-bottom:6px;}
+  .role-card p{font-size:14px;line-height:1.6;color:var(--paper-dim);}
+
+  .closing-banner{
+    background:linear-gradient(135deg,rgba(56,189,248,0.14),rgba(251,113,133,0.10));
+    border:1.5px solid rgba(56,189,248,0.35);
+    border-radius:30px;padding:40px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+  }
+  .closing-banner h3{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:8px;}
+  .closing-banner p{font-size:15.5px;color:var(--paper-dim);max-width:54ch;line-height:1.65;}
+  .btn{
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0.04em;
+    padding:13px 26px;border-radius:999px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;transition:all 0.25s;
+  }
+  .btn-cyan{background:linear-gradient(135deg,#38BDF8,#0EA5E9);color:#090D14;}
+  .btn-cyan:hover{transform:translateY(-2px);box-shadow:0 10px 26px -6px rgba(56,189,248,0.5);}
+
+  .divider{border:none;border-top:1px solid var(--hair);margin:28px 0;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity 0.65s ease,transform 0.65s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  footer{padding:28px 40px 28px 96px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:11.5px;color:var(--steel);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:relative;z-index:2;}
+  @media(max-width:860px){footer{padding:24px 20px;}.closing-banner{padding:26px;}}
+</style>
+</head>
+<body>
+<div class="ambient-blobs">
+  <span class="blob blob1"></span>
+  <span class="blob blob2"></span>
+  <span class="blob blob3"></span>
+</div>
+<canvas id="bgcanvas"></canvas>
+
+<svg id="trace-svg" viewBox="0 0 96 1000" preserveAspectRatio="none">
+  <line x1="36" y1="0" x2="36" y2="1000" stroke="rgba(56,189,248,0.18)" stroke-width="1"/>
+  <line id="trace-fill" x1="36" y1="0" x2="36" y2="0" stroke="#38BDF8" stroke-width="2"/>
+</svg>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-avatar"><img src="pfp.jpeg" alt="Sri Sai Darshan Vel V"></span>
+    Sri Sai Darshan Vel <b>V</b>
+  </a>
+  <a href="index.html#volunteer" class="back-btn">&#8592; Back to Portfolio</a>
+</header>
+
+<div class="wrap">
+  <section class="med-hero">
+    <div class="eyebrow">06 / Leadership · Official College Media Team</div>
+    <div class="med-hero-inner">
+      <div class="reveal">
+        <div class="hero-badge"><span class="rec-dot"></span> J.N.N Media · Tech Coordinator</div>
+        <h1 class="med-title">Tech <span class="accent">Coordinator</span><br>J.N.N Media</h1>
+        <p class="med-desc">As one of the <b>main members of J.N.N Media</b>, I bridge technical media production and storytelling — stepping in front of the camera to highlight my <b>speaking skills</b>, capturing live insights and clips as an event <b>media volunteer</b>, and crafting polished edits in post-production.</p>
+        <div class="tags">
+          <span class="tag rec">On-Camera Speaking</span>
+          <span class="tag">Main Media Member</span>
+          <span class="tag">Event Clips &amp; Insights</span>
+          <span class="tag">Video Editing</span>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat-card">
+          <div class="stat-label">On Camera</div>
+          <div class="stat-value">Speaking &amp; Content Creation</div>
+          <div class="stat-sub">Main Member · J.N.N Media Team</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">On Ground</div>
+          <div class="stat-value">Event Media Volunteer</div>
+          <div class="stat-sub">Capturing Live Insights &amp; Event Clips</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Post-Production</div>
+          <div class="stat-value">Video Editing &amp; Cuts</div>
+          <div class="stat-sub">Reels, Recaps &amp; Campus Stories</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="media-work">
+    <div class="eyebrow">Production &amp; Voice</div>
+    <h2 class="section-title">In Front of the Lens &amp; Behind the Timeline</h2>
+    <p class="section-sub">Whether speaking clearly on camera, filming live festival moments, or assembling edits late into the night, J.N.N Media combines communication and production craft.</p>
+
+    <div class="story-stack">
+
+      <!-- 01: 2nd pic — Main Member making content + highlighting speaking skill -->
+      <div class="split-card reveal">
+        <div class="text-col">
+          <span class="studio-pill">01 · Content Creation &amp; Speaking Skill</span>
+          <h3>Main Media Member · On-Camera Storytelling</h3>
+          <p>As one of the <b>main members of the J.N.N Media team</b>, I actively help plan and produce official content for campus announcements, student features, and promotional campaigns.</p>
+          <p>Stepping directly in front of cinema cameras lets me put my <b>speaking skills</b> to work — delivering scripts with clarity, vocal energy, and natural camera confidence so every message connects with students and visitors.</p>
+          <div class="quote-cyan">
+            <p>"Clear communication on camera turns raw information into stories people actually watch and remember."</p>
+          </div>
+        </div>
+        <div>
+          <div class="media-box">
+            <img src="jnnmedia_content.jpg" alt="Camera monitor framing Sri Sai Darshan Vel V speaking on camera for J.N.N Media content">
+          </div>
+          <div class="photo-caption">Behind the studio lens — recording on-camera content and showcasing speaking delivery for J.N.N Media.</div>
+        </div>
+      </div>
+
+      <!-- 02: 1st pic — Media Volunteer capturing insights and clips of events -->
+      <div class="split-card photo-left reveal">
+        <div class="swap-mobile">
+          <div class="media-box">
+            <img src="jnnmedia_volunteer.jpg" alt="Sri Sai Darshan Vel V as a J.N.N Media volunteer wearing Volunteer badge during campus event" loading="lazy">
+          </div>
+          <div class="photo-caption">On-ground as a Media Volunteer during Euphoria 2026 — capturing live event insights and crowd moments.</div>
+        </div>
+        <div class="text-col">
+          <span class="studio-pill">02 · Media Volunteer · Live Coverage</span>
+          <h3>Capturing Event Insights &amp; Live Clips</h3>
+          <p>During high-energy campus festivals and technical programs, I serve on the ground as a <b>media volunteer</b> — moving across venues to capture real-time crowd reactions, candid student insights, and key event clips.</p>
+          <p>Spotting the moments that define an event while it happens ensures our media team never misses the authentic stories unfolding across campus.</p>
+        </div>
+      </div>
+
+      <!-- 03: 3rd pic — Video Editing for J.N.N Media -->
+      <div class="split-card reveal">
+        <div class="text-col">
+          <span class="studio-pill">03 · Post-Production &amp; Editing</span>
+          <h3>Video Editing for J.N.N Media</h3>
+          <p>Once filming wraps, I help bring stories together in post-production — handling <b>video editing for J.N.N Media</b> across timelines, pacing cuts, audio sync, and visual polish.</p>
+          <p>Transforming hours of event clips and studio takes into tight, engaging reels and highlight edits ensures consistent quality and fast turnaround for the college's official channels.</p>
+        </div>
+        <div>
+          <div class="media-box">
+            <img src="jnnmedia_editing.jpg" alt="Sri Sai Darshan Vel V editing video timelines on laptop with headphones for J.N.N Media" loading="lazy">
+          </div>
+          <div class="photo-caption">At the editing desk — cutting timelines, syncing audio, and shaping event footage for J.N.N Media.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="eyebrow">Capabilities</div>
+    <h2 class="section-title">How I Contribute to J.N.N Media</h2>
+    <div class="role-grid reveal">
+      <div class="role-card">
+        <span class="role-icon">🎙️</span>
+        <h4>Speaking &amp; Delivery</h4>
+        <p>Strong public speaking, script delivery, and on-camera confidence that anchor campus media segments.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🎥</span>
+        <h4>Content Production</h4>
+        <p>Collaborating as a core media team member on shoot concepts, framing, and promotional storytelling.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">📸</span>
+        <h4>Event Clips &amp; Insights</h4>
+        <p>Volunteering live on campus grounds to gather candid student bytes, reactions, and highlight reels.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">✂️</span>
+        <h4>Video Editing</h4>
+        <p>Cutting timelines, refining pacing, and polishing audio-visual edits for J.N.N Media releases.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section style="padding-bottom:84px;">
+    <div class="closing-banner reveal">
+      <div>
+        <h3>Back to Portfolio</h3>
+        <p>Explore my Japanese Club leadership, Euphoria event hosting, and engineering projects.</p>
+      </div>
+      <a href="index.html#volunteer" class="btn btn-cyan">&#8592; Return to Leadership &amp; Volunteering</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span>&#169; 2026 SRI SAI DARSHAN VEL V</span>
+  <span>J.N.N MEDIA · CHENNAI, INDIA</span>
+</footer>
+
+<script>
+  (function(){
+    const canvas=document.getElementById('bgcanvas');
+    if(!canvas)return;
+    const ctx=canvas.getContext('2d');
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const colors=['56,189,248','251,113,133','125,211,252'];
+    let w,h,particles=[],rafId=null;
+    function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+    function makeParticles(){
+      const count=Math.min(75,Math.max(35,Math.floor((w*h)/18000)));
+      particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*1.8+0.8,c:colors[Math.floor(Math.random()*colors.length)]}));
+    }
+    function frame(){
+      ctx.clearRect(0,0,w,h);
+      const linkDist=Math.min(130,w/8);
+      for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+      for(let i=0;i<particles.length;i++){const p=particles[i];for(let j=i+1;j<particles.length;j++){const q=particles[j];const dx=p.x-q.x,dy=p.y-q.y;const dist=Math.sqrt(dx*dx+dy*dy);if(dist<linkDist){ctx.strokeStyle=`rgba(${p.c},${(1-dist/linkDist)*0.24})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}
+      for(const p of particles){ctx.beginPath();ctx.fillStyle=`rgba(${p.c},0.72)`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+      if(!reduced)rafId=requestAnimationFrame(frame);
+    }
+    function start(){resize();makeParticles();if(rafId)cancelAnimationFrame(rafId);if(!reduced){rafId=requestAnimationFrame(frame);}else{frame();}}
+    let rt;
+    window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(start,200);});
+    start();
+  })();
+
+  const revealEls=document.querySelectorAll('.reveal');
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});},{threshold:0.08});
+  revealEls.forEach(el=>io.observe(el));
+  const traceFill=document.getElementById('trace-fill');
+  function updateTrace(){const docH=document.documentElement.scrollHeight-window.innerHeight;const pct=Math.min(1,docH>0?window.scrollY/docH:0);traceFill.setAttribute('y2',(pct*1000).toFixed(1));}
+  window.addEventListener('scroll',updateTrace,{passive:true});
+  window.addEventListener('resize',updateTrace);
+  updateTrace();
+</script>
+</body>
+</html>

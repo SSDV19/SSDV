@@ -1,0 +1,427 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Club · Student Coordinator · Sri Sai Darshan Vel V</title>
+<meta name="description" content="Choose between Mirai Nihongo Kai (J.N.N Institute of Engineering's Official Japanese Club) and India Mela 2026 cross-cultural exchange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0F0D;
+    --surface:#111712;
+    --card:#161D17;
+    --paper:#F2F0E6;
+    --paper-dim:#C9C6B8;
+    --trace:#4ADE80;
+    --trace-dim:#2B6B43;
+    --steel:#8B96A8;
+    --jp-red:#D91E2A;
+    --jp-red-deep:#A6111B;
+    --jp-white:#FFFDFB;
+    --sakura:#F472B6;
+    --sakura-soft:#FBCFE8;
+    --hair: rgba(242,240,230,0.12);
+    --hair-strong: rgba(242,240,230,0.22);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:radial-gradient(circle,rgba(242,240,230,0.06) 1px,transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;
+    z-index:0;
+  }
+  .ambient-blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.45;will-change:transform;}
+  .blob-red{width:42vw;height:42vw;max-width:520px;max-height:520px;background:radial-gradient(circle,rgba(217,30,42,0.45),transparent 70%);top:-10%;left:-8%;animation:drift1 32s ease-in-out infinite alternate;}
+  .blob-sakura{width:42vw;height:42vw;max-width:520px;max-height:520px;background:radial-gradient(circle,rgba(244,114,182,0.45),transparent 70%);bottom:-10%;right:-8%;animation:drift2 36s ease-in-out infinite alternate;}
+  @keyframes drift1{0%{transform:translate(0,0) scale(1);}100%{transform:translate(6vw,4vw) scale(1.12);}}
+  @keyframes drift2{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-6vw,-4vw) scale(1.12);}}
+
+  canvas#bgcanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.65;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 40px;
+    backdrop-filter:blur(12px);
+    background:linear-gradient(to bottom,rgba(11,15,13,0.92),rgba(11,15,13,0.2));
+    border-bottom:1px solid var(--hair);
+  }
+  .logo{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-0.01em;color:var(--paper);text-decoration:none;display:flex;align-items:center;gap:12px;}
+  .logo-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1.5px solid var(--trace);flex-shrink:0;}
+  .logo-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo b{color:var(--trace);}
+  .back-btn{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.25s;}
+  .back-btn:hover{color:var(--trace);}
+
+  .wrap{
+    position:relative;
+    max-width:1160px;
+    width:100%;
+    margin:0 auto;
+    padding:128px 28px 64px;
+    z-index:2;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--trace);display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;background:var(--trace);display:inline-block;}
+  .hub-title{
+    font-family:var(--display);
+    font-size:clamp(32px,4.5vw,54px);
+    font-weight:700;
+    line-height:1.06;
+    letter-spacing:-0.02em;
+    margin-bottom:12px;
+  }
+  .hub-sub{
+    font-size:16px;
+    line-height:1.65;
+    color:var(--paper-dim);
+    max-width:62ch;
+    margin-bottom:28px;
+  }
+
+  /* Curvy dual panel bar switcher */
+  .curvy-panel-bar{
+    display:inline-flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:8px;
+    border-radius:999px;
+    background:rgba(22,29,23,0.85);
+    border:1px solid var(--hair-strong);
+    backdrop-filter:blur(10px);
+    margin-bottom:34px;
+    align-self:flex-start;
+    box-shadow:0 12px 32px -12px rgba(0,0,0,0.7);
+  }
+  .panel-tab{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 24px;
+    border-radius:999px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .panel-tab-red{
+    background:linear-gradient(135deg,#FFFDFB,#F8ECEE);
+    color:var(--jp-red-deep);
+    border:1.5px solid var(--jp-red);
+    box-shadow:0 4px 16px -4px rgba(217,30,42,0.35);
+  }
+  .panel-tab-red:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px -4px rgba(217,30,42,0.55);
+  }
+  .panel-tab-sakura{
+    background:linear-gradient(135deg,rgba(244,114,182,0.22),rgba(251,113,133,0.14));
+    color:var(--sakura-soft);
+    border:1.5px solid rgba(244,114,182,0.6);
+    box-shadow:0 4px 16px -4px rgba(244,114,182,0.3);
+  }
+  .panel-tab-sakura:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,rgba(244,114,182,0.36),rgba(251,113,133,0.24));
+    box-shadow:0 8px 24px -4px rgba(244,114,182,0.55);
+  }
+
+  /* Two main curvy panels */
+  .dual-panels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    align-items:stretch;
+  }
+  @media(max-width:860px){
+    header{padding:16px 20px;}
+    .dual-panels{grid-template-columns:1fr;}
+    .curvy-panel-bar{border-radius:28px;width:100%;}
+    .panel-tab{flex:1;justify-content:center;}
+  }
+
+  .theme-panel{
+    border-radius:36px;
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    text-decoration:none;
+    transition:transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease;
+  }
+  .theme-panel:hover{
+    transform:translateY(-6px);
+  }
+
+  /* Panel 1: Mirai Nihongo Kai — Red & White Japanese Theme */
+  .panel-club{
+    background:linear-gradient(155deg,#FFFFFF 0%,#FFF8F7 65%,#FCECEF 100%);
+    color:#1A1416;
+    border:2px solid rgba(217,30,42,0.75);
+    box-shadow:
+      0 20px 50px -18px rgba(0,0,0,0.7),
+      0 0 36px -6px rgba(217,30,42,0.35);
+  }
+  .panel-club:hover{
+    box-shadow:
+      0 26px 60px -16px rgba(0,0,0,0.75),
+      0 0 54px -2px rgba(217,30,42,0.5);
+  }
+  /* Hinomaru rising sun watermark */
+  .panel-club::after{
+    content:'';
+    position:absolute;
+    width:210px;height:210px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(217,30,42,0.16) 0%,rgba(217,30,42,0.06) 65%,transparent 72%);
+    top:-45px;right:-45px;
+    pointer-events:none;
+  }
+  .panel-club-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+    padding:7px 16px;border-radius:999px;
+    background:var(--jp-red);
+    color:#FFFFFF;
+    margin-bottom:18px;
+    align-self:flex-start;
+  }
+  .panel-club h2{
+    font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:700;
+    color:#181012;line-height:1.12;margin-bottom:6px;
+  }
+  .panel-club .jp-sub{
+    font-family:var(--mono);font-size:13px;font-weight:600;color:var(--jp-red);
+    margin-bottom:16px;display:block;
+  }
+  .panel-club p{
+    font-size:15px;line-height:1.68;color:#47383C;margin-bottom:22px;
+  }
+  .panel-thumb{
+    width:100%;height:190px;border-radius:24px;overflow:hidden;margin-bottom:22px;
+    position:relative;
+  }
+  .panel-club .panel-thumb{
+    border:2px solid rgba(217,30,42,0.28);
+  }
+  .panel-thumb img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform 0.55s ease;
+  }
+  .theme-panel:hover .panel-thumb img{
+    transform:scale(1.04);
+  }
+  .panel-cta-red{
+    display:inline-flex;align-items:center;justify-content:space-between;width:100%;
+    padding:15px 24px;border-radius:999px;
+    background:var(--jp-red);color:#FFFFFF;
+    font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:0.04em;
+    transition:background 0.25s;
+  }
+  .panel-club:hover .panel-cta-red{background:var(--jp-red-deep);}
+
+  /* Panel 2: India Mela 2026 — Sakura Theme */
+  .panel-mela{
+    background:
+      radial-gradient(circle at 85% 15%, rgba(244,114,182,0.22), transparent 55%),
+      linear-gradient(155deg,#1D101B 0%,#140B13 65%,#241221 100%);
+    color:var(--paper);
+    border:2px solid rgba(244,114,182,0.65);
+    box-shadow:
+      0 20px 50px -18px rgba(0,0,0,0.75),
+      0 0 36px -6px rgba(244,114,182,0.28);
+  }
+  .panel-mela:hover{
+    box-shadow:
+      0 26px 60px -16px rgba(0,0,0,0.8),
+      0 0 56px -2px rgba(244,114,182,0.45);
+  }
+  .panel-mela::after{
+    content:'🌸';
+    position:absolute;
+    font-size:110px;
+    opacity:0.08;
+    top:-16px;right:10px;
+    pointer-events:none;
+    transform:rotate(14deg);
+  }
+  .panel-mela-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+    padding:7px 16px;border-radius:999px;
+    background:rgba(244,114,182,0.18);
+    border:1px solid rgba(244,114,182,0.55);
+    color:var(--sakura-soft);
+    margin-bottom:18px;
+    align-self:flex-start;
+  }
+  .panel-mela h2{
+    font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:700;
+    color:#FFF5F9;line-height:1.12;margin-bottom:6px;
+  }
+  .panel-mela .jp-sub{
+    font-family:var(--mono);font-size:13px;font-weight:600;color:var(--sakura);
+    margin-bottom:16px;display:block;
+  }
+  .panel-mela p{
+    font-size:15px;line-height:1.68;color:#E7D4DF;margin-bottom:22px;
+  }
+  .panel-mela .panel-thumb{
+    border:2px solid rgba(244,114,182,0.35);
+  }
+  .panel-cta-sakura{
+    display:inline-flex;align-items:center;justify-content:space-between;width:100%;
+    padding:15px 24px;border-radius:999px;
+    background:linear-gradient(135deg,#F472B6,#FB7185);color:#1A0B14;
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0.04em;
+    transition:filter 0.25s;
+  }
+  .panel-mela:hover .panel-cta-sakura{filter:brightness(1.1);}
+
+  footer{
+    padding:26px 40px;
+    border-top:1px solid var(--hair);
+    font-family:var(--mono);font-size:11.5px;color:var(--steel);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    position:relative;z-index:2;
+  }
+</style>
+</head>
+<body>
+<div class="ambient-blobs">
+  <span class="blob blob-red"></span>
+  <span class="blob blob-sakura"></span>
+</div>
+<canvas id="bgcanvas"></canvas>
+
+<header>
+  <a href="index.html" class="logo">
+    <span class="logo-avatar"><img src="pfp.jpeg" alt="Sri Sai Darshan Vel V"></span>
+    Sri Sai Darshan Vel <b>V</b>
+  </a>
+  <a href="index.html#volunteer" class="back-btn">&#8592; Back to Portfolio</a>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">06 / Student Coordinator &middot; Select Panel</div>
+  <h1 class="hub-title">Japanese Club &amp; Cultural Exchange</h1>
+  <p class="hub-sub">Explore the two chapters of my work as Student Coordinator — our college's official Japanese club <b>Mirai Nihongo Kai</b> and our international showcase at <b>India Mela 2026</b>.</p>
+
+  <!-- Curvy-edged dual panel bar -->
+  <nav class="curvy-panel-bar" aria-label="Club and Event Pages">
+    <a href="mirai-nihongo-kai.html" class="panel-tab panel-tab-red">
+      <span>🇯🇵</span>
+      <span>01 · Mirai Nihongo Kai (Club)</span>
+    </a>
+    <a href="indiamela.html" class="panel-tab panel-tab-sakura">
+      <span>🌸</span>
+      <span>02 · India Mela 2026 (Event)</span>
+    </a>
+  </nav>
+
+  <!-- Two large curvy-edged HTML page panels -->
+  <div class="dual-panels">
+
+    <!-- Panel 1: Mirai Nihongo Kai (Red & White Japanese Theme) -->
+    <a href="mirai-nihongo-kai.html" class="theme-panel panel-club">
+      <div>
+        <span class="panel-club-pill">🇯🇵 Panel 01 · Official Japanese Club</span>
+        <h2>Mirai Nihongo Kai</h2>
+        <span class="jp-sub">未来日本語会 · J.N.N Institute of Engineering · Est. Apr 2, 2026</span>
+        <div class="panel-thumb">
+          <img src="jclub_inauguration.jpg" alt="Mirai Nihongo Kai inaugurated by JETRO Chennai Director General Takahashi Muneo and Senior Director Junki Yamashita on April 2, 2026" style="object-position:center center;">
+        </div>
+        <p>Our college's official Japanese club — inaugurated on April 2, 2026 by JETRO Chennai leadership. As a founding member and main Student Coordinator, I help unite students and mentors around Japanese language, culture, and global exchange.</p>
+      </div>
+      <div class="panel-cta-red">
+        <span>Enter Mirai Nihongo Kai</span>
+        <span>&#8594;</span>
+      </div>
+    </a>
+
+    <!-- Panel 2: India Mela 2026 (Sakura Theme) -->
+    <a href="indiamela.html" class="theme-panel panel-mela">
+      <div>
+        <span class="panel-mela-pill">🌸 Panel 02 · India Mela 2026</span>
+        <h2>India Mela 2026</h2>
+        <span class="jp-sub">インディアメーラー 2026 · 3-Day Online Showcase</span>
+        <div class="panel-thumb">
+          <img src="jclub_panel1.jpg" alt="India Mela 2026 live relay whiteboard and student message panels" style="object-position:center center;">
+        </div>
+        <p>Selected by the Japanese team as the only Indian students in the event — showcasing Tamil architecture, daily life, maritime heritage, interactive visitor panels, and cross-cultural friendship across 3 live days.</p>
+      </div>
+      <div class="panel-cta-sakura">
+        <span>Enter India Mela 2026</span>
+        <span>&#8594;</span>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <span>&#169; 2026 SRI SAI DARSHAN VEL V</span>
+  <span>CHENNAI, TAMIL NADU, INDIA</span>
+</footer>
+
+<script>
+  (function(){
+    const canvas=document.getElementById('bgcanvas');
+    if(!canvas)return;
+    const ctx=canvas.getContext('2d');
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const colors=['217,30,42','244,114,182','242,240,230'];
+    let w,h,particles=[],rafId=null;
+    function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+    function makeParticles(){
+      const count=Math.min(75,Math.max(35,Math.floor((w*h)/18000)));
+      particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*1.8+0.8,c:colors[Math.floor(Math.random()*colors.length)]}));
+    }
+    function frame(){
+      ctx.clearRect(0,0,w,h);
+      const linkDist=Math.min(130,w/8);
+      for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+      for(let i=0;i<particles.length;i++){const p=particles[i];for(let j=i+1;j<particles.length;j++){const q=particles[j];const dx=p.x-q.x,dy=p.y-q.y;const dist=Math.sqrt(dx*dx+dy*dy);if(dist<linkDist){ctx.strokeStyle=`rgba(${p.c},${(1-dist/linkDist)*0.24})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}
+      for(const p of particles){ctx.beginPath();ctx.fillStyle=`rgba(${p.c},0.7)`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+      if(!reduced)rafId=requestAnimationFrame(frame);
+    }
+    function start(){resize();makeParticles();if(rafId)cancelAnimationFrame(rafId);if(!reduced){rafId=requestAnimationFrame(frame);}else{frame();}}
+    let rt;
+    window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(start,200);});
+    start();
+  })();
+</script>
+</body>
+</html>
