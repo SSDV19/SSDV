@@ -331,10 +331,38 @@
   .btn-ghost{color:var(--paper); background:transparent; border-color:var(--hair-strong);}
   .btn-ghost:hover{border-color:var(--sky); color:var(--sky-bright);}
 
+  .uae-itinerary-box{
+    flex:0 0 320px;
+    max-width:320px;
+    width:100%;
+    border-radius:24px;
+    border:1px solid rgba(16,185,129,0.34);
+    background:linear-gradient(155deg, rgba(16,28,24,0.92), rgba(10,16,24,0.96));
+    padding:22px 24px;
+    box-shadow:0 24px 60px -20px rgba(6,12,24,0.8), 0 0 0 1px rgba(16,185,129,0.12);
+  }
+  .uae-itinerary-box-head{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:#34D399; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .uae-mini-list{
+    list-style:none; display:flex; flex-direction:column; gap:10px;
+  }
+  .uae-mini-list li{
+    font-size:12.5px; line-height:1.45; color:var(--paper-dim);
+    padding-bottom:9px; border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex; gap:10px;
+  }
+  .uae-mini-list li:last-child{ padding-bottom:0; border-bottom:none; }
+  .uae-mini-list b{
+    font-family:var(--mono); font-size:11px; color:var(--gold); flex-shrink:0;
+  }
+
   @media(max-width:800px){
     .event-card{flex-direction:column; gap:30px; align-items:flex-start;}
     .event-photo{width:100%;}
     .event-photo img{max-width:100%; max-height:300px;}
+    .uae-itinerary-box{max-width:100%; flex:1 1 auto;}
   }
 
   /* ============================================
@@ -517,8 +545,8 @@
     <h1 class="glitch-hover" data-text="Exploring beyond the boundaries.">Exploring beyond<br>the boundaries.</h1>
     <p class="phero-sub">Every trip, workshop, and cross-border visit adds a layer of perspective that no textbook can. Here's where I've been, who I've met, and what it built.</p>
     <dl class="hero-meta">
-      <div><dt>Countries visited</dt><dd>Malaysia 🇲🇾</dd></div>
-      <div><dt>Programs</dt><dd>1 &amp; counting</dd></div>
+      <div><dt>Countries visited</dt><dd>Malaysia 🇲🇾 &middot; UAE 🇦🇪</dd></div>
+      <div><dt>Programs</dt><dd>2 &amp; counting</dd></div>
       <div><dt>Next destination</dt><dd>TBA ✈️</dd></div>
     </dl>
   </section>
@@ -560,6 +588,33 @@
         <img src="img19.jpg" alt="Sri Sai Darshan Vel V arriving at the tarmac in Malaysia">
       </div>
     </div>
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- EVENT 02 — UAE IMMERSION & GITEX GLOBAL 2026   -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="event-card reveal">
+      <div class="event-text">
+        <span class="event-num">Event 02 · 2026</span>
+        <div class="event-flag-title">
+          <h2>United Arab Emirates</h2>
+          <span class="event-flag">🇦🇪</span>
+        </div>
+        <span class="event-pill" style="color:#34D399; border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.10);">GITEX Global 2026 · Abu Dhabi &amp; Dubai</span>
+        <p class="event-desc">6 days across Abu Dhabi and Dubai. Three days at GITEX Global 2026 (Expand North Star, North &amp; South halls, and networking catch-ups), Emirates Aviation University, Bur Dubai, Gold Souk, Dubai Frame, Global Village, Jumeirah Beach, Palm Jumeirah, Burj Khalifa, Dubai Mall, a desert safari, BAPS Hindu Mandir, Sheikh Zayed Grand Mosque, and Yas Mall.</p>
+        <div class="event-tags">
+          <span class="event-tag">GITEX Global 2026</span>
+          <span class="event-tag">Expand North Star</span>
+          <span class="event-tag">Emirates Aviation Univ.</span>
+          <span class="event-tag">Global Village</span>
+          <span class="event-tag">Desert Safari</span>
+          <span class="event-tag">Cultural Landmarks</span>
+        </div>
+        <a href="uae.html" class="btn btn-sky">See full itinerary →</a>
+      </div>
+      <div class="event-photo">
+        <img src="uae_cover.jpg" alt="Sri Sai Darshan Vel V at GITEX Global and Expand North Star 2026 in Dubai">
+      </div>
+    </div>
+
     <!-- ═══════════════════════════════════════════════ -->
     <!-- ADD NEW EVENTS ABOVE THIS LINE                 -->
     <!-- ═══════════════════════════════════════════════ -->
